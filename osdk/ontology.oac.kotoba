@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6621
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.lossadjustmentgovernor.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6621")
+  (:iri-base "https://itonami.cloud/ns/loss-adjustment-governor#")
+
+  (class :loss-adjustment-governor/LossAdjustmentMatter
+    (:extends [:kotoba/Resource])
+    (:implements [:loss-adjustment-governor/DomainGovernedArtifact])
+    (:primary-key :loss-adjustment-governor/matterId)
+    (:required [:loss-adjustment-governor/matterId :loss-adjustment-governor/claimReference :loss-adjustment-governor/incidentDate :loss-adjustment-governor/estimatedLossAmount :loss-adjustment-governor/currencyCode :loss-adjustment-governor/matterStatus])
+    (:invariant "A matter must have at least one evidence record before a valuation assessment can be produced.")
+    (:meaning "aggregate-root"))
+
+  (class :loss-adjustment-governor/EvidenceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:loss-adjustment-governor/DomainGovernedArtifact])
+    (:primary-key :loss-adjustment-governor/evidenceId)
+    (:required [:loss-adjustment-governor/evidenceId :loss-adjustment-governor/evidenceType :loss-adjustment-governor/sourceUri :loss-adjustment-governor/capturedAt :loss-adjustment-governor/isVerified :loss-adjustment-governor/integrityHash :loss-adjustment-governor/matterId])
+    (:invariant "Evidence integrity hash must be non-empty and evidence must be captured before the matter incident date plus 30 days.")
+    (:meaning "value-object"))
+
+  (class :loss-adjustment-governor/ValuationAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:loss-adjustment-governor/DomainGovernedArtifact])
+    (:primary-key :loss-adjustment-governor/assessmentId)
+    (:required [:loss-adjustment-governor/assessmentId :loss-adjustment-governor/methodologyCode :loss-adjustment-governor/assessedAmount :loss-adjustment-governor/confidenceScore :loss-adjustment-governor/producedAt :loss-adjustment-governor/isApproved :loss-adjustment-governor/matterId])
+    (:invariant "Confidence score must be between 0.0 and 1.0 inclusive; assessed amount must be non-negative.")
+    (:meaning "process-result"))
+
+  (class :loss-adjustment-governor/JurisdictionStandard
+    (:extends [:kotoba/Resource])
+    (:implements [:loss-adjustment-governor/DomainGovernedArtifact])
+    (:primary-key :loss-adjustment-governor/standardId)
+    (:required [:loss-adjustment-governor/standardId :loss-adjustment-governor/jurisdictionCode :loss-adjustment-governor/standardVersion :loss-adjustment-governor/effectiveFrom :loss-adjustment-governor/isOfficial :loss-adjustment-governor/regulatoryBody :loss-adjustment-governor/assessmentId])
+    (:invariant "Only standards with isOfficial=true may be used as the primary methodology for an approved assessment.")
+    (:meaning "reference-data"))
+
+  (class :loss-adjustment-governor/AdjusterProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:loss-adjustment-governor/DomainGovernedArtifact])
+    (:primary-key :loss-adjustment-governor/adjusterId)
+    (:required [:loss-adjustment-governor/adjusterId :loss-adjustment-governor/licenceNumber :loss-adjustment-governor/licenceExpiry :loss-adjustment-governor/hasConflictOfInterest :loss-adjustment-governor/isAgent :loss-adjustment-governor/lastReviewedAt :loss-adjustment-governor/assessmentId])
+    (:invariant "An adjuster with hasConflictOfInterest=true must not produce assessments for matters involving the conflicting party.")
+    (:meaning "actor-identity"))
+
+  (class :loss-adjustment-governor/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:loss-adjustment-governor/DomainGovernedArtifact])
+    (:primary-key :loss-adjustment-governor/decisionId)
+    (:required [:loss-adjustment-governor/decisionId :loss-adjustment-governor/decisionOutcome :loss-adjustment-governor/rationale :loss-adjustment-governor/decidedAt :loss-adjustment-governor/governorVersion :loss-adjustment-governor/isEscalated :loss-adjustment-governor/matterId])
+    (:invariant "Governance decisions are append-only; once recorded they cannot be modified or deleted.")
+    (:meaning "audit-ledger-entry"))
+
+  (relation :loss-adjustment-governor/matterHasEvidence
+    (:from :loss-adjustment-governor/LossAdjustmentMatter)
+    (:to :loss-adjustment-governor/EvidenceRecord)
+    (:foreign-key :loss-adjustment-governor/matterId))
+
+  (relation :loss-adjustment-governor/matterHasAssessment
+    (:from :loss-adjustment-governor/LossAdjustmentMatter)
+    (:to :loss-adjustment-governor/ValuationAssessment)
+    (:foreign-key :loss-adjustment-governor/matterId))
+
+  (relation :loss-adjustment-governor/assessmentUsesStandard
+    (:from :loss-adjustment-governor/ValuationAssessment)
+    (:to :loss-adjustment-governor/JurisdictionStandard)
+    (:foreign-key :loss-adjustment-governor/assessmentId))
+
+  (relation :loss-adjustment-governor/assessmentProducedBy
+    (:from :loss-adjustment-governor/ValuationAssessment)
+    (:to :loss-adjustment-governor/AdjusterProfile)
+    (:foreign-key :loss-adjustment-governor/assessmentId))
+
+  (relation :loss-adjustment-governor/matterGovernedBy
+    (:from :loss-adjustment-governor/LossAdjustmentMatter)
+    (:to :loss-adjustment-governor/GovernanceDecision)
+    (:foreign-key :loss-adjustment-governor/matterId))
+
+  (action :loss-adjustment-governor/register-loss-matter
+    (:target :loss-adjustment-governor/LossAdjustmentMatter)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new loss adjustment matter record from an incoming claim intake."))
+
+  (action :loss-adjustment-governor/attach-evidence
+    (:target :loss-adjustment-governor/EvidenceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Link a new evidence record to an existing loss adjustment matter."))
+
+  (action :loss-adjustment-governor/produce-valuation
+    (:target :loss-adjustment-governor/ValuationAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generate a valuation assessment for a loss adjustment matter using the Adjuster-LLM or human adjuster."))
+
+  (action :loss-adjustment-governor/approve-assessment
+    (:target :loss-adjustment-governor/ValuationAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a valuation assessment as approved by the Loss Adjustment Governor."))
+
+  (action :loss-adjustment-governor/record-governance-decision
+    (:target :loss-adjustment-governor/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit-ledger entry recording a governor decision on a matter."))
+
+  (action :loss-adjustment-governor/verify-adjuster-licence
+    (:target :loss-adjustment-governor/AdjusterProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-validate the licence status and conflict-of-interest declaration for an adjuster profile."))
+
+)

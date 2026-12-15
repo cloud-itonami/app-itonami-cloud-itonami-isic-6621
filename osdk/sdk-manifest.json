@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-662-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic6621",
+  "ontologySha256": "c6f8fc99d8bde079ccf4f70362ee33057c5d67949348b922ab792e50181fd4f1",
+  "ontologyMetadataSha256": "bbcb6e12d95bc8eda9e00e1d83c383541febbd37964f9afe4171f0ede5cadec1",
+  "sdkTreeSha256": "e73f16376e3a546f3aef2bc1fcc3e7a91ab154d10e58b7ed34adf6fe463ed32f",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "fa7abb205a47c456c28c2806026f370bea085226611d45e1a2663d3128100ade"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "56a82bc61be704a6a51e4871bea1da7b75be26c6ded36fd3214e0b9bc41b0176"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "8abee098bf0068bb557f7a6a035f00a61303483c77e622d52324d4c9f3f317b5"
+    },
+    {
+      "path": "sdk/ontology/actions/approveAssessment.ts",
+      "sha256": "3345c8f3206994b16b83d0b60d5d671ba8c802ace43e97131b1ac284bf19ab00"
+    },
+    {
+      "path": "sdk/ontology/actions/attachEvidence.ts",
+      "sha256": "cdd94c187ed817386620c981aaed5c39db00c0c2b39243c7c6a835c8b2f431e9"
+    },
+    {
+      "path": "sdk/ontology/actions/produceValuation.ts",
+      "sha256": "9305115ae0a6fe4927dbc2481cd95ad4017fdaa1d9b81506fa2b97ec0a9d88fa"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGovernanceDecision.ts",
+      "sha256": "61d0b5de346b1ce9091382f2f9dc8e0c1ba88f1a15f276a8ee9d881b6ec00c75"
+    },
+    {
+      "path": "sdk/ontology/actions/registerLossMatter.ts",
+      "sha256": "b2e12190607f785ea14f8e5c348fc72528e6c6143ec41380c0c58800285bb415"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyAdjusterLicence.ts",
+      "sha256": "0c9e0140e66220868e1db270971731e436f9401c96e0c0eb9fffad83e4468d92"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d511e28f7c9150935d79c687f69d2333fee057bd44365ede456e88cebf69b3a5"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "486d4c062367d804f6d27ffd740816336149ae0443b32f1310347881cb7d60cb"
+    },
+    {
+      "path": "sdk/ontology/objects/AdjusterProfile.ts",
+      "sha256": "e61c89ffbbe010b35dc8602cb69ba55af2826d60c4fcc47f74f5a114993ed722"
+    },
+    {
+      "path": "sdk/ontology/objects/EvidenceRecord.ts",
+      "sha256": "b7251dc991c2b91cbf970ec80f51317e8cfd5add24ba235ee2204b654f00fea3"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDecision.ts",
+      "sha256": "6d95654edc1b8e8775db02c75a3f3c686afacc77f62fde22cb28acc55f974e53"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionStandard.ts",
+      "sha256": "eb30772b5c26f082f79de542b52883863ca3433ec9cbc5369492e8674e8ae974"
+    },
+    {
+      "path": "sdk/ontology/objects/LossAdjustmentMatter.ts",
+      "sha256": "15ff3b1dd84decaf8b6d5b1b05b0a007ea15dff7d19737fc0dcfbeeb0a4b93a1"
+    },
+    {
+      "path": "sdk/ontology/objects/ValuationAssessment.ts",
+      "sha256": "388a45dd637e8c15ab879ff8418db21b7371abc3649b16949981884b05129ee8"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

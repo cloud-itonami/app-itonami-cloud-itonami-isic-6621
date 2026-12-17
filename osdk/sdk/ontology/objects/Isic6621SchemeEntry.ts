@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ValuationAssessment } from './ValuationAssessment.js';
+import type { Isic6621ConceptNode } from './Isic6621ConceptNode.js';
+import type { Isic6621Receipt } from './Isic6621Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AdjusterProfile {
+export namespace Isic6621SchemeEntry {
   export type PropertyKeys =
-    | 'adjusterId'
-    | 'assessmentId'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasConflictOfInterest'
-    | 'isAgent'
-    | 'lastReviewedAt'
-    | 'licenceExpiry'
-    | 'licenceNumber'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assessment: $SingleLinkAccessor<ValuationAssessment>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic6621ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic6621Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdjusterId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly adjusterId: $PropType['string'];
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessmentId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +88,33 @@ export namespace AdjusterProfile {
     /**
      *   property status: active
      *
-     *   display name: 'HasConflictOfInterest'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hasConflictOfInterest: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsAgent'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isAgent: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastReviewedAt'
+     *   display name: 'RevisionLabel'
      */
-    readonly lastReviewedAt: $PropType['timestamp'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenceExpiry'
+     *   display name: 'SchemeCode'
      */
-    readonly licenceExpiry: $PropType['timestamp'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenceNumber'
+     *   display name: 'SchemeEntryId'
      */
-    readonly licenceNumber: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -117,35 +130,35 @@ export namespace AdjusterProfile {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AdjusterProfile, AdjusterProfile.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6621SchemeEntry, Isic6621SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AdjusterProfile.Props = keyof AdjusterProfile.Props,
-  > = $Osdk.Instance<AdjusterProfile, OPTIONS, K>;
+    K extends keyof Isic6621SchemeEntry.Props = keyof Isic6621SchemeEntry.Props,
+  > = $Osdk.Instance<Isic6621SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AdjusterProfile.Props = keyof AdjusterProfile.Props,
+    K extends keyof Isic6621SchemeEntry.Props = keyof Isic6621SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AdjusterProfile extends $ObjectTypeDefinition {
+export interface Isic6621SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AdjusterProfile';
-  primaryKeyApiName: 'adjusterId';
+  apiName: 'Isic6621SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AdjusterProfile.ObjectSet;
-    props: AdjusterProfile.Props;
-    linksType: AdjusterProfile.Links;
-    strictProps: AdjusterProfile.StrictProps;
-    requiredProps: 'adjusterId';
-    apiName: 'AdjusterProfile';
-    description: 'Profile of a licensed loss adjuster or adjuster-LLM agent, including licence and conflict-of-interest status.';
-    displayName: 'Adjuster Profile';
+    objectSet: Isic6621SchemeEntry.ObjectSet;
+    props: Isic6621SchemeEntry.Props;
+    linksType: Isic6621SchemeEntry.Links;
+    strictProps: Isic6621SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic6621SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-6621).';
+    displayName: 'ISIC-6621 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +166,39 @@ export interface AdjusterProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessment: $ObjectMetadata.Link<ValuationAssessment, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic6621ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic6621Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'adjusterId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdjusterId'
+       *   display name: 'CanonicalParentScheme'
        */
-      adjusterId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentId'
+       *   display name: 'CanonicalTargetId'
        */
-      assessmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +226,33 @@ export interface AdjusterProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasConflictOfInterest'
+       *   display name: 'OntologyVerificationState'
        */
-      hasConflictOfInterest: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsAgent'
+       *   display name: 'RepositoryAnchorId'
        */
-      isAgent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastReviewedAt'
+       *   display name: 'RevisionLabel'
        */
-      lastReviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenceExpiry'
+       *   display name: 'SchemeCode'
        */
-      licenceExpiry: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenceNumber'
+       *   display name: 'SchemeEntryId'
        */
-      licenceNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +266,21 @@ export interface AdjusterProfile extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AdjusterProfile';
+    rid: 'ri.Isic6621SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'adjusterId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AdjusterProfile = {
+export const Isic6621SchemeEntry = {
   type: 'object',
-  apiName: 'AdjusterProfile',
+  apiName: 'Isic6621SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'adjusterId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AdjusterProfile',
+    rid: 'ri.Isic6621SchemeEntry',
   },
-} satisfies AdjusterProfile & { internalDoNotUseMetadata: { rid: string } } as AdjusterProfile;
+} satisfies Isic6621SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic6621SchemeEntry;

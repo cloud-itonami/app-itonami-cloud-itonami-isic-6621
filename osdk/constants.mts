@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-6621" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-662-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.lossadjustmentgovernor" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic6621" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic6621" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Loss Adjustment Governor Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 6621 risk and damage evaluation, modelling the Adjuster-LLM and Loss Adjustment Governor actor layer with evidence, valuation, and jurisdiction governance." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/loss-adjustment-governor-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-6621 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-6621: cloud-itonami-isic-6621" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic6621ToRepositoryAnchor",
+    "fromObject": "Isic6621SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic6621ToCanonicalParent",
+    "fromObject": "Isic6621SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-6621-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "LossAdjustmentMatter": "matterId",
-  "EvidenceRecord": "evidenceId",
-  "ValuationAssessment": "assessmentId",
-  "JurisdictionStandard": "standardId",
-  "AdjusterProfile": "adjusterId",
-  "GovernanceDecision": "decisionId"
+  "Isic6621SchemeEntry": "schemeEntryId",
+  "Isic6621ConceptNode": "conceptNodeId",
+  "Isic6621CrosswalkEdge": "crosswalkEdgeId",
+  "Isic6621Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-loss-matter": {
-    "objectType": "LossAdjustmentMatter",
-    "primaryKey": "matterId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic6621SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "attach-evidence": {
-    "objectType": "EvidenceRecord",
-    "primaryKey": "evidenceId"
+  "register-concept-node": {
+    "objectType": "Isic6621ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "produce-valuation": {
-    "objectType": "ValuationAssessment",
-    "primaryKey": "assessmentId"
-  },
-  "approve-assessment": {
-    "objectType": "ValuationAssessment",
-    "primaryKey": "assessmentId"
-  },
-  "record-governance-decision": {
-    "objectType": "GovernanceDecision",
-    "primaryKey": "decisionId"
-  },
-  "verify-adjuster-licence": {
-    "objectType": "AdjusterProfile",
-    "primaryKey": "adjusterId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic6621CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

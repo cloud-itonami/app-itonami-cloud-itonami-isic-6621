@@ -8,17 +8,17 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace verifyAdjusterLicence {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    adjusterId: {
-      displayName: 'AdjusterId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    assessmentId: {
-      displayName: 'AssessmentId';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -28,6 +28,12 @@ export namespace verifyAdjusterLicence {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,32 +53,32 @@ export namespace verifyAdjusterLicence {
       nullable: false;
       type: 'string';
     };
-    hasConflictOfInterest: {
-      displayName: 'HasConflictOfInterest';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
     };
-    isAgent: {
-      displayName: 'IsAgent';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    lastReviewedAt: {
-      displayName: 'LastReviewedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    licenceExpiry: {
-      displayName: 'LicenceExpiry';
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
-    licenceNumber: {
-      displayName: 'LicenceNumber';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,14 +98,16 @@ export namespace verifyAdjusterLicence {
   };
 
   /**
-   * Re-validate the licence status and conflict-of-interest declaration for an adjuster profile.
+   * Record a verified crosswalk edge from ISIC-6621.
    */
   export interface Params {
-    readonly adjusterId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly assessmentId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,15 +115,15 @@ export namespace verifyAdjusterLicence {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasConflictOfInterest: ActionParam.PrimitiveType<'boolean'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAgent?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastReviewedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly licenceExpiry: ActionParam.PrimitiveType<'timestamp'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly licenceNumber: ActionParam.PrimitiveType<'string'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace verifyAdjusterLicence {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Re-validate the licence status and conflict-of-interest declaration for an adjuster profile.
+     * Record a verified crosswalk edge from ISIC-6621.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: verifyAdjusterLicence.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<verifyAdjusterLicence.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Re-validate the licence status and conflict-of-interest declaration for an adjuster profile.
+ * Record a verified crosswalk edge from ISIC-6621.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} adjusterId
- * @param {ActionParam.PrimitiveType<"string">} [assessmentId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} hasConflictOfInterest
- * @param {ActionParam.PrimitiveType<"boolean">} [isAgent]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastReviewedAt]
- * @param {ActionParam.PrimitiveType<"timestamp">} licenceExpiry
- * @param {ActionParam.PrimitiveType<"string">} licenceNumber
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface verifyAdjusterLicence extends ActionDefinition<verifyAdjusterLicence.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'verifyAdjusterLicence';
-    description: 'Re-validate the licence status and conflict-of-interest declaration for an adjuster profile.';
-    displayName: 'Verify Adjuster Licence';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-6621.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      AdjusterProfile: {
+      Isic6621CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: verifyAdjusterLicence.ParamsDefinition;
-    rid: 'ri.action.verify-adjuster-licence';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'verify-adjuster-licence';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: verifyAdjusterLicence.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'verifyAdjusterLicence';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'verify-adjuster-licence';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const verifyAdjusterLicence: verifyAdjusterLicence = {
-  apiName: 'verifyAdjusterLicence',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'verify-adjuster-licence',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

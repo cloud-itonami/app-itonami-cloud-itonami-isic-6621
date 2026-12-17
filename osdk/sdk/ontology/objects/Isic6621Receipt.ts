@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ValuationAssessment } from './ValuationAssessment.js';
+import type { Isic6621SchemeEntry } from './Isic6621SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,45 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace JurisdictionStandard {
+export namespace Isic6621Receipt {
   export type PropertyKeys =
-    | 'assessmentId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectiveFrom'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOfficial'
-    | 'jurisdictionCode'
-    | 'regulatoryBody'
-    | 'standardId'
-    | 'standardVersion'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assessment: $SingleLinkAccessor<ValuationAssessment>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6621SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessmentId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectiveFrom'
-     */
-    readonly effectiveFrom: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +70,39 @@ export namespace JurisdictionStandard {
     /**
      *   property status: active
      *
-     *   display name: 'IsOfficial'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOfficial: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'ReceiptId'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegulatoryBody'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly regulatoryBody: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StandardId'
+     *   display name: 'RootCid'
      */
-    readonly standardId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StandardVersion'
+     *   display name: 'SchemeEntryId'
      */
-    readonly standardVersion: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace JurisdictionStandard {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<JurisdictionStandard, JurisdictionStandard.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6621Receipt, Isic6621Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof JurisdictionStandard.Props = keyof JurisdictionStandard.Props,
-  > = $Osdk.Instance<JurisdictionStandard, OPTIONS, K>;
+    K extends keyof Isic6621Receipt.Props = keyof Isic6621Receipt.Props,
+  > = $Osdk.Instance<Isic6621Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof JurisdictionStandard.Props = keyof JurisdictionStandard.Props,
+    K extends keyof Isic6621Receipt.Props = keyof Isic6621Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface JurisdictionStandard extends $ObjectTypeDefinition {
+export interface Isic6621Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'JurisdictionStandard';
-  primaryKeyApiName: 'standardId';
+  apiName: 'Isic6621Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: JurisdictionStandard.ObjectSet;
-    props: JurisdictionStandard.Props;
-    linksType: JurisdictionStandard.Links;
-    strictProps: JurisdictionStandard.StrictProps;
-    requiredProps: 'standardId';
-    apiName: 'JurisdictionStandard';
-    description: 'A regulatory or industry valuation standard applicable to a specific jurisdiction.';
-    displayName: 'Jurisdiction Standard';
+    objectSet: Isic6621Receipt.ObjectSet;
+    props: Isic6621Receipt.Props;
+    linksType: Isic6621Receipt.Links;
+    strictProps: Isic6621Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6621Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6621.';
+    displayName: 'ISIC-6621 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,36 +160,30 @@ export interface JurisdictionStandard extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessment: $ObjectMetadata.Link<ValuationAssessment, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic6621SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'standardId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentId'
+       *   display name: 'CanonicalTargetId'
        */
-      assessmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveFrom'
-       */
-      effectiveFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +205,39 @@ export interface JurisdictionStandard extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOfficial'
+       *   display name: 'OntologyVerificationState'
        */
-      isOfficial: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'ReceiptId'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegulatoryBody'
+       *   display name: 'RepositoryAnchorId'
        */
-      regulatoryBody: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StandardId'
+       *   display name: 'RootCid'
        */
-      standardId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StandardVersion'
+       *   display name: 'SchemeEntryId'
        */
-      standardVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface JurisdictionStandard extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.JurisdictionStandard';
+    rid: 'ri.Isic6621Receipt';
     status: 'ACTIVE';
-    titleProperty: 'standardId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const JurisdictionStandard = {
+export const Isic6621Receipt = {
   type: 'object',
-  apiName: 'JurisdictionStandard',
+  apiName: 'Isic6621Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'standardId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.JurisdictionStandard',
+    rid: 'ri.Isic6621Receipt',
   },
-} satisfies JurisdictionStandard & { internalDoNotUseMetadata: { rid: string } } as JurisdictionStandard;
+} satisfies Isic6621Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6621Receipt;

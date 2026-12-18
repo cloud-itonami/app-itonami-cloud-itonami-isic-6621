@@ -1,23 +1,16 @@
-export {
-  approveAssessment,
-  attachEvidence,
-  produceValuation,
-  recordGovernanceDecision,
-  registerLossMatter,
-  verifyAdjusterLicence,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AdjusterProfile,
-  EvidenceRecord,
-  GovernanceDecision,
-  JurisdictionStandard,
-  LossAdjustmentMatter,
-  ValuationAssessment,
+  RepositoryAnchor,
+  Isic6621ConceptNode,
+  Isic6621CrosswalkEdge,
+  Isic6621Receipt,
+  Isic6621SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

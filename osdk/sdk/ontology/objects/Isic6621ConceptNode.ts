@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LossAdjustmentMatter } from './LossAdjustmentMatter.js';
-import type { JurisdictionStandard } from './JurisdictionStandard.js';
-import type { AdjusterProfile } from './AdjusterProfile.js';
+import type { Isic6621SchemeEntry } from './Isic6621SchemeEntry.js';
+import type { Isic6621CrosswalkEdge } from './Isic6621CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,47 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ValuationAssessment {
+export namespace Isic6621ConceptNode {
   export type PropertyKeys =
-    | 'assessedAmount'
-    | 'assessmentId'
-    | 'confidenceScore'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'matterId'
-    | 'methodologyCode'
-    | 'producedAt'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly adjusterProfiles: AdjusterProfile.ObjectSet;
-    readonly jurisdictionStandards: JurisdictionStandard.ObjectSet;
-    readonly matter: $SingleLinkAccessor<LossAdjustmentMatter>;
+    readonly crosswalkEdges: Isic6621CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6621SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessedAmount'
+     *   display name: 'CanonicalLabel'
      */
-    readonly assessedAmount: $PropType['double'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessmentId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'ClassificationCode'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -85,27 +91,33 @@ export namespace ValuationAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MatterId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly matterId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MethodologyCode'
+     *   display name: 'ParentConceptCode'
      */
-    readonly methodologyCode: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProducedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly producedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,35 +133,35 @@ export namespace ValuationAssessment {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ValuationAssessment, ValuationAssessment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6621ConceptNode, Isic6621ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ValuationAssessment.Props = keyof ValuationAssessment.Props,
-  > = $Osdk.Instance<ValuationAssessment, OPTIONS, K>;
+    K extends keyof Isic6621ConceptNode.Props = keyof Isic6621ConceptNode.Props,
+  > = $Osdk.Instance<Isic6621ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ValuationAssessment.Props = keyof ValuationAssessment.Props,
+    K extends keyof Isic6621ConceptNode.Props = keyof Isic6621ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ValuationAssessment extends $ObjectTypeDefinition {
+export interface Isic6621ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ValuationAssessment';
-  primaryKeyApiName: 'assessmentId';
+  apiName: 'Isic6621ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ValuationAssessment.ObjectSet;
-    props: ValuationAssessment.Props;
-    linksType: ValuationAssessment.Links;
-    strictProps: ValuationAssessment.StrictProps;
-    requiredProps: 'assessmentId';
-    apiName: 'ValuationAssessment';
-    description: 'A structured valuation of a loss adjustment matter produced by the Adjuster-LLM or human adjuster.';
-    displayName: 'Valuation Assessment';
+    objectSet: Isic6621ConceptNode.ObjectSet;
+    props: Isic6621ConceptNode.Props;
+    linksType: Isic6621ConceptNode.Links;
+    strictProps: Isic6621ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic6621ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-6621 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,38 +169,43 @@ export interface ValuationAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      adjusterProfiles: $ObjectMetadata.Link<AdjusterProfile, true>;
-      jurisdictionStandards: $ObjectMetadata.Link<JurisdictionStandard, true>;
-      matter: $ObjectMetadata.Link<LossAdjustmentMatter, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic6621CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic6621SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'assessmentId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssessedAmount'
+       *   display name: 'CanonicalLabel'
        */
-      assessedAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentId'
+       *   display name: 'CanonicalTargetId'
        */
-      assessmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'ClassificationCode'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,27 +233,33 @@ export interface ValuationAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'HierarchyDepth'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MatterId'
+       *   display name: 'OntologyVerificationState'
        */
-      matterId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MethodologyCode'
+       *   display name: 'ParentConceptCode'
        */
-      methodologyCode: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProducedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      producedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,21 +273,21 @@ export interface ValuationAssessment extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ValuationAssessment';
+    rid: 'ri.Isic6621ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'assessmentId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ValuationAssessment = {
+export const Isic6621ConceptNode = {
   type: 'object',
-  apiName: 'ValuationAssessment',
+  apiName: 'Isic6621ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'assessmentId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ValuationAssessment',
+    rid: 'ri.Isic6621ConceptNode',
   },
-} satisfies ValuationAssessment & { internalDoNotUseMetadata: { rid: string } } as ValuationAssessment;
+} satisfies Isic6621ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic6621ConceptNode;
